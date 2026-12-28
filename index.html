@@ -81,7 +81,7 @@ h1>.to{justify-self:end;text-align:right;margin-top:clamp(12px,2.6vw,40px)}
 <nav aria-label="Main"><a class="home" href="#top">Owen Luo</a><div><a class="near" href="#projects">Projects</a><a class="far" href="#top" aria-current="page">Home</a><a class="far" href="#otv">OTV</a><a class="far" href="#finger">API</a><a class="far" href="#wrap">Elbow wrap</a><a class="far" href="#airfoil">Airfoil optimization</a><a href="#papers">Papers</a><a class="far" href="#experience">Extra</a></div><a class="pill" href="#contact">Contact</a></nav>
 <div class="poster">
 <h1><span>Design <i>it, print it,</i></span><div class="bot" id="bot"><noscript><img src="turn-02.webp" alt="The OTV"></noscript><canvas id="turn" width="850" height="484" role="img" aria-label="Red and gray wheeled OTV with rubber-band rollers, seen on a turntable"></canvas></div><span class="to">make <i>it move</i></span></h1>
-<div class="who"><p>Hi, I'm Owen Luo. I'm a mechanical engineering student with a strong interest in software, data science and biomedical engineering.</p><div class="go"><a class="btn" href="#projects">See projects <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a><a class="btn cv" href="Owen_Luo_Resume.pdf" target="_blank">Resume</a></div><div class="mail"><p>Contact me</p><a href="mailto:owenluo@terpmail.umd.edu">owenluo@terpmail.umd.edu</a><a href="https://www.linkedin.com/in/owen-luo-845593388/">LinkedIn</a></div></div>
+<div class="who"><p>Hi, I'm Owen Luo. I'm a mechanical engineering student with a strong interest in software, data science and biomedical engineering.</p><div class="go"><a class="btn" href="#projects">See projects <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12 1l6 6-6 6"/></svg></a></div><div class="mail"><p>Contact me</p><a href="mailto:owenluo@terpmail.umd.edu">owenluo@terpmail.umd.edu</a><a href="https://www.linkedin.com/in/owen-luo-845593388/">LinkedIn</a><span class="nl" aria-hidden="true"></span><a class="cv" href="Owen_Luo_Resume.pdf" target="_blank">Resume</a></div></div>
 <div class="spin"><input class="slide" id="angle" type="range" min="0" max="47" value="24" aria-label="Turn the OTV" aria-valuetext="180 degrees"></div>
 <ul class="proof"><li>4 peer-reviewed papers</li><li>100+ students taught to code</li><li><a href="https://magazine.amstat.org/blog/2025/07/01/wss-high-school-poster-competition/">1st place, WSS 2025 data poster</a></li></ul>
 </div>
@@ -372,12 +372,12 @@ footer{padding-block:clamp(28px,3vw,40px)}footer .wrap{display:flex;flex-wrap:wr
 .wipes .page.open{animation:none!important}.wipes .sitebar{view-transition-name:bar}
 ::view-transition-group(root),::view-transition-group(bar){animation-duration:560ms}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-/* a tab further right comes down from the top, a tab further left (or Home) comes up from the bottom */
-[data-way=in]::view-transition-new(root){animation:wipedown 560ms cubic-bezier(.77,0,.175,1) both}[data-way=in]::view-transition-old(root){animation:pushdown 560ms cubic-bezier(.77,0,.175,1) both}
-[data-way=out]::view-transition-new(root){animation:wipeup 560ms cubic-bezier(.77,0,.175,1) both}[data-way=out]::view-transition-old(root){animation:pushup 560ms cubic-bezier(.77,0,.175,1) both}
+/* a tab further right loads downward from the top, a tab further left (or Home) loads upward from the bottom */
+[data-way=down]::view-transition-new(root){animation:wipedown 560ms cubic-bezier(.77,0,.175,1) both}[data-way=down]::view-transition-old(root){animation:pushdown 560ms cubic-bezier(.77,0,.175,1) both}
+[data-way=up]::view-transition-new(root){animation:wipeup 560ms cubic-bezier(.77,0,.175,1) both}[data-way=up]::view-transition-old(root){animation:pushup 560ms cubic-bezier(.77,0,.175,1) both}
 ::view-transition-old(bar),::view-transition-new(bar){animation:none;mix-blend-mode:normal}::view-transition-old(bar):not(:only-child){display:none}
 ::view-transition-new(bar):only-child{animation:bardrop 360ms 200ms var(--out,ease-out) both}::view-transition-old(bar):only-child{animation:bardrop 240ms ease-out reverse both}
-@keyframes wipedown{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}@keyframes wipeup{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}@keyframes pushdown{to{transform:translateY(9%);filter:brightness(.45)}}@keyframes pushup{to{transform:translateY(-9%);filter:brightness(.45)}}@keyframes bardrop{from{transform:translateY(-100%)}}
+@keyframes wipedown{from{clip-path:inset(0 0 100% 0);transform:translateY(-14%)}to{clip-path:inset(0);transform:none}}@keyframes wipeup{from{clip-path:inset(100% 0 0 0);transform:translateY(14%)}to{clip-path:inset(0);transform:none}}@keyframes pushdown{to{transform:translateY(9%);filter:brightness(.45)}}@keyframes pushup{to{transform:translateY(-9%);filter:brightness(.45)}}@keyframes bardrop{from{transform:translateY(-100%)}}
 /* depth on scroll */
 .px{display:block;overflow:hidden;border-radius:inherit}.team .px{border-radius:var(--r)}.px img{scale:1.13;will-change:translate}
 /* buttons */
@@ -406,12 +406,11 @@ header nav div a::after,.sitebar nav a::after{content:"";position:absolute;left:
 header nav div a[aria-current]::after,.sitebar nav a[aria-current]::after,header nav div a:focus-visible::after,.sitebar nav a:focus-visible::after{transform:scaleX(1)}
 @media(hover:hover) and (pointer:fine){header nav div a:hover::after,.sitebar nav a:hover::after{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){header nav div a::after,.sitebar nav a::after{transition:none}}
-/* intro layers */
 h1 i{white-space:nowrap}
-h1>.to{z-index:0}.bot{z-index:1}h1>span:first-child{z-index:2}.who,.proof,.spin{position:relative;z-index:3}.spin{position:absolute}
-@media(min-width:1181px){.bot{width:min(78%,142svh);left:52.6%;top:50%;transform:translate(-50%,-44%)}h1>span{font-size:clamp(150px,min(14.8vw,29.5svh),226px)}h1>.to{margin-top:clamp(24px,3.6vw,60px)}}
-@media(min-width:901px) and (max-width:1180px){.bot{left:56%;width:min(76%,142svh)}h1>span{font-size:14.6vw}h1>.to{margin-top:44px}}
-@media(max-width:640px){.spin{position:static}h1>.to{margin-top:-1vw}}
+.who{max-width:340px}.who>p{font-size:20px;line-height:1.42;max-width:15.6em}
+@media(min-width:901px){.who>p{font-size:clamp(19px,1.42vw,22px)}}@media(min-width:901px) and (max-height:770px){h1>span{font-size:clamp(84px,min(13.4vw,25.5svh),204px)}}@media(max-width:640px){.who,.who>p{max-width:none}}
+.mail .nl{flex:0 0 100%;height:0}.who .mail a{min-height:32px}
+@media(min-width:901px){.go{margin-top:16px}.who .mail{margin-top:8px}.who .mail a{min-height:30px}}
 .coco .rb{position:absolute;z-index:2;inset:3.4% auto auto 3.4%;width:19%;height:auto;border-radius:50%}
 .rb.go{animation:rbspin 1500ms 300ms cubic-bezier(.45,0,.15,1) 1 both}@keyframes rbspin{to{transform:rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){.rb.go{animation:none}}
@@ -558,10 +557,10 @@ const WL=$$('#projects li');let turnTo=()=>{},repin=()=>{};
     const el=id&&id!=='top'&&document.getElementById(id);
     if(from>=0&&(id==='projects'||back&&!id)){repin();jump($('#projects').offsetTop);turnTo(from,true)}
     else if(el)el.scrollIntoView({behavior:from>=0?'instant':'smooth'});else if(back&&from>=0)jump(homeY);else scrollTo({top:0,behavior:from>=0?'instant':'smooth'})};
-  // Page change: tabs to the right come down from the top, tabs to the left come up from the bottom
+  // Page change: tabs to the right load downward, tabs to the left load upward
   const wipes=!calm&&!!document.startViewTransition;let ready=false;root.classList.toggle('wipes',wipes);
   const show=(h,back)=>{const i=ids.indexOf((h||'').replace('#',''));if(!ready||!wipes||i===open)return swap(h,back);
-    root.dataset.way=i>=0&&(open<0||i>open)?'in':'out';const t=document.startViewTransition(()=>swap(h,back));t.ready.catch(()=>{});t.finished.catch(()=>{})};
+    root.dataset.way=i>=0&&(open<0||i>open)?'down':'up';const t=document.startViewTransition(()=>swap(h,back));t.ready.catch(()=>{});t.finished.catch(()=>{})};
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();const h=a.getAttribute('href');try{if(location.hash!==h)history.pushState(null,'',h)}catch{}show(h)});
   addEventListener('popstate',()=>show(location.hash,true));try{history.scrollRestoration='manual'}catch{}
   if(ids.includes(location.hash.slice(1)))show(location.hash);else if(location.hash.length>1)show(location.hash);ready=true}
