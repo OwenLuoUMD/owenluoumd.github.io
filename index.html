@@ -168,7 +168,7 @@ h1>.to{justify-self:end;text-align:right;margin-top:clamp(12px,2.6vw,40px)}
 @media(max-width:760px){.dg.wide{display:none}.dg.tall{display:block;max-width:420px}}
 </style>
 <section class="deep robot" id="otv"><div class="wrap">
-<div class="say"><h2 class="h2o">Find a block, weigh it, reach the goal</h2><h3>Overview</h3><p>Our Over-Terrain Vehicle (OTV) had to do all of this on its own, on a course where the obstacles were rearranged at random.</p><p class="meta">ENES100, University of Maryland, fall 2026. Team of eight.</p></div>
+<div class="say"><h2 class="h2o"><span class="nb">Find a block,</span> <span class="nb">weigh it,</span> <span class="nb">reach the goal</span></h2><h3>Overview</h3><p>Our Over-Terrain Vehicle (OTV) had to do all of this on its own, on a course where the obstacles were rearranged at random.</p><p class="meta">ENES100, University of Maryland, fall 2026. Team of eight.</p></div>
 <figure class="sim"><div class="film"><video class="media" src="img/sim.mp4" poster="img/sim.jpg" width="1182" height="664" muted playsinline preload="none" aria-label="Simulated OTV turns, drives around two obstacles and stops near the finish gate"></video><button class="btn" type="button">Play the run</button></div><figcaption>My navigation code in the course simulator</figcaption></figure>
 <div class="did"><h3 class="h3b">My contribution</h3><p>I led the programming, in C/C++ on Arduino.</p>
 <ul class="how">
@@ -535,6 +535,15 @@ figcaption{font-size:17px}.film button{font-size:17px}
 .about .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(24px,5vw,88px)}.about h2{font-size:clamp(44px,5vw,76px)}.about{padding-block:clamp(64px,7vw,104px)}
 .about p{font-size:clamp(22px,1.95vw,27px);line-height:1.45;max-width:34em}.about p+p{margin-top:20px}.about dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px 24px;margin-top:40px;padding-top:28px;border-top:1px solid rgb(251 245 243/.22)}.about dt{font-weight:600}
 @media(max-width:900px){.about .wrap{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.about dl{grid-template-columns:minmax(0,1fr);gap:4px}.about dd{margin-bottom:16px}}
+/* title sizes, one step down everywhere */
+.nb{white-space:nowrap}.foil .top,.park .top,.finger .wrap{align-items:start}.ov{padding-top:6px}
+h1>span{font-size:clamp(72px,10.8vw,164px)}h2,.h2o{font-size:clamp(36px,4.3vw,64px);line-height:1.08}
+.skills h2,.about h2{font-size:clamp(34px,3.7vw,54px)}.work h2{font-size:clamp(34px,3.2vw,44px)}footer h2{font-size:clamp(30px,2.7vw,40px)}
+.part>h3,.h3b{font-size:clamp(25px,2.15vw,32px)}.say h3,.ov h3{font-size:clamp(21px,1.65vw,24px)}.nums dt{font-size:clamp(25px,2.15vw,32px)}
+.make-kit h3,.taylor h3,.also h3{font-size:clamp(27px,2.7vw,40px)}.panel h3{font-size:clamp(40px,4.4vw,64px)}
+@media(min-width:901px){.turn h2{font-size:clamp(32px,2.7vw,40px)}.panel h3{font-size:clamp(42px,6.8svh,68px)}}
+@media(min-width:901px) and (max-height:790px){h1>span{font-size:clamp(72px,min(10.8vw,18svh),164px)}}
+@media(max-width:640px){h1>span{font-size:24vw}}
 </style>
 <footer id="contact"><div class="wrap">
 <div><h2>Get in touch</h2></div>
